@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis Cursos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load(); $event.target.complete()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list *ngIf="!loading">
+    <ion-item *ngFor="let c of courses" [routerLink]="['/course', c.id]">
+      <ion-label>
+        <h2>{{ c.code }} - {{ c.name }}</h2>
+        <p>Sección {{ c.section }} · Prof. {{ c.professor }} · {{ c.credits }} créditos</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-spinner *ngIf="loading" class="ion-margin" name="crescent"></ion-spinner>
+</ion-content>

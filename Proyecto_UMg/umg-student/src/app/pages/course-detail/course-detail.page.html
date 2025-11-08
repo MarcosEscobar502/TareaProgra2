@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/courses"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Calificaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Promedio actual: {{ average }} / 100</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let g of grades">
+          <ion-label>
+            <h2>{{ g.evaluation }}</h2>
+            <p>Fecha: {{ g.date | date:'mediumDate' }}</p>
+          </ion-label>
+          <ion-badge slot="end">{{ g.score }} pts · {{ g.weight }}%</ion-badge>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

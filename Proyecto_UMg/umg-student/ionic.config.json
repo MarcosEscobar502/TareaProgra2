@@ -1,0 +1,7 @@
+{
+  "name": "umg-student",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
